@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Multiplicación y división de números enteros</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #edf3fa;
+    margin: 0;
+    padding: 1vh 2vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenedor {
+    background: white;
+    width: 100%;
+    max-width: 1500px;
+    height: 98vh;
+    padding: 2vh 2vw;
+    border-radius: 18px;
+    box-shadow: 0 3px 15px #bbb;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(24px, 3vw, 42px);
+    color: #234;
+    margin: 0 0 1vh;
+}
+
+.instrucciones {
+    font-size: clamp(14px, 1.5vw, 20px);
+    margin: 0 0 1vh;
+}
+
+.entrada {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.campo {
+    font-size: clamp(16px, 1.7vw, 23px);
+}
+
+input, select {
+    width: clamp(100px, 10vw, 150px);
+    padding: 10px;
+    font-size: clamp(18px, 2vw, 26px);
+    text-align: center;
+    border: 2px solid #aaa;
+    border-radius: 8px;
+}
+
+select {
+    width: clamp(170px, 18vw, 250px);
+    cursor: pointer;
+}
+
+.botones {
+    margin: 1vh 0;
+}
+
+button {
+    padding: 12px 30px;
+    margin: 5px;
+    font-size: clamp(16px, 1.5vw, 22px);
+    border: none;
+    border-radius: 8px;
+    background: #2878c8;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #155a9c;
+}
+
+button.borrar {
+    background: #777;
+}
+
+.error {
+    color: red;
+    font-size: 17px;
+    margin: 0;
+}
+
+.zona {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.grupo {
+    border-top: 1px solid #ddd;
+    padding: 1vh 0;
+}
+
+h2 {
+    font-size: clamp(19px, 2vw, 27px);
+    margin: 0 0 1vh;
+}
+
+.circulos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: clamp(3px, 0.45vw, 7px);
+    min-height: 35px;
+    max-height: 15vh;
+    overflow-y: auto;
+}
+
+.circulo {
+    width: clamp(13px, 1.3vw, 19px);
+    height: clamp(13px, 1.3vw, 19px);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.positivo {
+    background: #ed3030;
+}
+
+.negativo {
+    background: #1765d1;
+}
+
+.resultado {
+    background: #edf3fa;
+    border: 3px solid #2878c8;
+    border-radius: 12px;
+    padding: 1vh;
+    margin-top: 1vh;
+}
+
+.resultado h2 {
+    font-size: clamp(22px, 2.5vw, 34px);
+}
+
+#operacion {
+    font-size: clamp(25px, 3vw, 42px);
+    font-weight: bold;
+    margin: 5px;
+}
+
+#circulosResultado {
+    max-height: 13vh;
+}
+
+.leyenda {
+    font-size: clamp(13px, 1.2vw, 17px);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 1vh;
+}
+
+.leyenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+@media (max-height: 650px) {
+    .contenedor {
+        padding: 1vh 2vw;
+    }
+
+    .grupo {
+        padding: 0.5vh 0;
+    }
+
+    h1 {
+        margin-bottom: 0.5vh;
+    }
+
+    .resultado {
+        padding: 0.5vh;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <header>
+
+        <h1>MULTIPLICACIÓN Y DIVISIÓN DE NÚMEROS ENTEROS</h1>
+
+        <p class="instrucciones">
+            Introduce dos números enteros y selecciona la operación.
+        </p>
+
+        <div class="entrada">
+
+            <div class="campo">
+                Primer número:
+                <input type="text" id="numero1" placeholder="Ej. -5">
+            </div>
+
+            <div class="campo">
+                Segundo número:
+                <input type="text" id="numero2" placeholder="Ej. +3">
+            </div>
+
+            <div class="campo">
+                Operación:
+                <select id="operacion">
+                    <option value="multiplicar">Multiplicación (×)</option>
+                    <option value="dividir">División (÷)</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="botones">
+            <button onclick="calcular()">CALCULAR</button>
+            <button class="borrar" onclick="limpiar()">BORRAR</button>
+        </div>
+
+        <p id="error" class="error"></p>
+
+    </header>
+
+    <main class="zona">
+
+        <section class="grupo">
+
+            <h2>PRIMER NÚMERO</h2>
+
+            <div id="circulos1" class="circulos"></div>
+
+        </section>
+
+        <section class="grupo">
+
+            <h2>SEGUNDO NÚMERO</h2>
+
+            <div id="circulos2" class="circulos"></div>
+
+        </section>
+
+        <section class="resultado">
+
+            <h2>RESULTADO</h2>
+
+            <p id="resultadoTexto">
+                Introduce los dos números
+            </p>
+
+            <div id="circulosResultado" class="circulos"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="leyenda">
+
+        <span>
+            <i class="circulo positivo"></i>
+            Positivos
+        </span>
+
+        <span>
+            <i class="circulo negativo"></i>
+            Negativos
+        </span>
+
+    </footer>
+
+</div>
+
+<script>
+
+// Leer y validar los números introducidos.
+
+function leerNumero(id) {
+
+    const texto = document.getElementById(id).value.trim();
+
+    if (!/^[+-]?\d+$/.test(texto)) {
+        return null;
+    }
+
+    const numero = Number(texto);
+
+    if (!Number.isSafeInteger(numero)) {
+        return null;
+    }
+
+    return numero;
+}
+
+
+// Dibujar los círculos de cada número.
+
+function dibujarCirculos(numero, elemento) {
+
+    elemento.innerHTML = "";
+
+    const cantidad = Math.abs(numero);
+
+    const color = numero < 0 ? "negativo" : "positivo";
+
+    for (let i = 0; i < cantidad; i++) {
+
+        const circulo = document.createElement("span");
+
+        circulo.className = "circulo " + color;
+
+        elemento.appendChild(circulo);
+    }
+
+    if (cantidad === 0) {
+        elemento.textContent = "0 (sin círculos)";
+    }
+}
+
+
+// Realizar la operación seleccionada.
+
+function calcular() {
+
+    const n1 = leerNumero("numero1");
+    const n2 = leerNumero("numero2");
+
+    const error = document.getElementById("error");
+
+    error.textContent = "";
+
+    document.getElementById("circulos1").innerHTML = "";
+    document.getElementById("circulos2").innerHTML = "";
+    document.getElementById("circulosResultado").innerHTML = "";
+
+    document.getElementById("resultadoTexto").textContent =
+        "Introduce los dos números";
+
+    if (n1 === null || n2 === null) {
+
+        error.textContent =
+            "Por favor, introduce dos números enteros válidos.";
+
+        return;
+    }
+
+    // Representación de los números introducidos.
+
+    dibujarCirculos(
+        n1,
+        document.getElementById("circulos1")
+    );
+
+    dibujarCirculos(
+        n2,
+        document.getElementById("circulos2")
+    );
+
+    // Obtener la operación seleccionada.
+
+    const operacion = document.getElementById("operacion").value;
+
+    let resultado;
+    let simbolo;
+
+    if (operacion === "multiplicar") {
+
+        resultado = n1 * n2;
+
+        simbolo = "×";
+
+    } else {
+
+        // Comprobar que no se divide entre cero.
+
+        if (n2 === 0) {
+
+            error.textContent =
+                "No se puede dividir entre cero.";
+
+            return;
+        }
+
+        // Calcular la división.
+
+        resultado = n1 / n2;
+
+        simbolo = "÷";
+
+    }
+
+    // Mostrar el resultado numérico.
+
+    document.getElementById("resultadoTexto").textContent =
+        n1 + " " + simbolo + " (" + n2 + ") = " + resultado;
+
+    // Dibujar los círculos del resultado.
+    // Rojo si es positivo y azul si es negativo.
+
+    if (Number.isSafeInteger(resultado)) {
+
+        dibujarCirculos(
+            resultado,
+            document.getElementById("circulosResultado")
+        );
+
+    } else {
+
+        document.getElementById("circulosResultado").textContent =
+            "El resultado no es un número entero.";
+    }
+
+}
+
+
+// Limpiar todos los campos.
+
+function limpiar() {
+
+    document.getElementById("numero1").value = "";
+    document.getElementById("numero2").value = "";
+
+    document.getElementById("circulos1").innerHTML = "";
+    document.getElementById("circulos2").innerHTML = "";
+    document.getElementById("circulosResultado").innerHTML = "";
+
+    document.getElementById("resultadoTexto").textContent =
+        "Introduce los dos números";
+
+    document.getElementById("error").textContent = "";
+
+    document.getElementById("operacion").value = "multiplicar";
+
+}
+
+
+// Calcular también al pulsar INTRO.
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        calcular();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
